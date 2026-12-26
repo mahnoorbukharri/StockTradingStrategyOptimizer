@@ -24,12 +24,13 @@ Under simulated mean reversion, its certainty-equivalent return was 1.91%, compa
 
 ## Project Structure
 
-- `data/` — historical stock prices and data sources.
+- `data/` — historical data source documentation.
 - `notebooks/` — mathematical analysis, simulations, and backtesting.
 - `src/` — stock price models, stopping policies, and strategy evaluation.
-- `results/` — simulation and historical backtesting results.
-- `tests/` — strategy and dashboard validation.
-- `app.py` — interactive Streamlit dashboard.
+- `results/` — simulation and backtesting results.
+- `tests/` — strategy and model validation.
+- `app.py` — original research dashboard using locally stored historical price data.
+- `app_demo.py` — publicly deployed dashboard using synthetic price data or user-uploaded CSVs.
 - `requirements.txt` — Python dependencies.
 
 ## Project Analysis
@@ -42,28 +43,61 @@ Under simulated mean reversion, its certainty-equivalent return was 1.91%, compa
 6. [Monte Carlo Strategy Comparison](notebooks/06_strategy_comparison.ipynb)
 7. [Historical Backtesting](notebooks/07_historical_backtesting.ipynb)
 
-Historical data sources are documented [here](data/source.txt). The notebooks can be opened on GitHub or run in Jupyter in the order listed above.
+The notebooks can be viewed directly on GitHub or run in Jupyter in the order listed above.
+
+## Data Availability
+
+Historical backtesting uses adjusted daily closing prices obtained from Yahoo Finance through `yfinance`. The original price CSVs are not included in this repository to avoid redistributing third-party market data.
+
+The historical data sources are documented in [data/source.txt](data/source.txt). Reproducing the historical backtesting notebook and running the original dashboard requires obtaining the corresponding datasets and placing them in the `data/` directory.
+
+The simulation notebooks and public dashboard do not require these historical datasets.
 
 ## Interactive Dashboard
 
-The Streamlit dashboard allows users to adjust simulation parameters, compare strategy performance, visualize individual selling decisions, and explore historical backtests.
+The Streamlit dashboard allows users to:
+
+- Adjust market parameters, including volatility, drift, trading horizon, and risk aversion.
+- Compare strategy returns, downside risk, and regret.
+- Visualize individual selling decisions and Bellman stopping regions.
+- Explore walk-forward backtests using synthetic or uploaded price data in the public version.
 
 ### Live Dashboard
 
-*Link to be added upon deployment.*
+[**Launch the Stock Trading Strategy Optimizer**](https://mahnoor-stock-trading-optimizer.streamlit.app/)
+
+The deployed version (`app_demo.py`) uses the same strategy implementations and evaluation framework as the original dashboard (`app.py`).
+
+For backtesting, the public version uses a reproducible synthetic price series by default and supports uploading authorized CSV files containing date and closing price columns. These synthetic results are illustrative and distinct from the historical findings reported in the research notebooks.
 
 ### Run Locally
 
-From the project root, install the dependencies and launch the dashboard:
+From the project root, install the dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
+```
+
+**Public demonstration version** — no historical data required:
+
+```bash
+python -m streamlit run app_demo.py
+```
+
+**Original research version** — requires local historical price CSVs:
+
+```bash
 python -m streamlit run app.py
 ```
 
-Open http://localhost:8501 in your browser. Historical backtesting requires local price CSVs in the `data/` folder.
+Open [http://localhost:8501](http://localhost:8501) in your browser.
 
-To rerun the notebooks in Jupyter, install `notebook` if needed and run `python -m notebook`.
+To run the analysis notebooks in Jupyter:
+
+```bash
+python -m pip install notebook
+python -m notebook
+```
 
 ## Technologies
 
