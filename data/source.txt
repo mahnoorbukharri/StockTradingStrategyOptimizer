@@ -1,0 +1,10 @@
+GOOG_2004_2008.csv
+Source: Matplotlib bundled sample_data/goog.npz (price_data.date and price_data.adj_close).
+1047 daily observations, 2004-08-19 through 2008-10-14.
+Adjusted-close values from the packaged historical sample; original provider is not specified in its metadata.
+This is an archival example, not live or recent data. No claims about present-day strategy profitability.
+
+AAPL_2018_2025.csv: Yahoo Finance via yfinance auto-adjusted daily Close, 2010 rows, 2018-01-02 00:00:00 to 2025-12-30 00:00:00.
+MSFT_2018_2025.csv: Yahoo Finance via yfinance auto-adjusted daily Close, 2010 rows, 2018-01-02 to 2025-12-30.
+NVDA_2018_2025.csv: Yahoo Finance via yfinance auto-adjusted daily Close, 2010 rows, 2018-01-02 to 2025-12-30.
+SPY_2018_2025.csv: Yahoo Finance via yfinance auto-adjusted daily Close, 2010 rows, 2018-01-02 to 2025-12-30.
