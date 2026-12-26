@@ -78,26 +78,24 @@ From the project root, install the dependencies:
 python -m pip install -r requirements.txt
 ```
 
-**Public demonstration version** — no historical data required:
+#### Original Research Dashboard (`app.py`)
 
-```bash
-python -m streamlit run app_demo.py
-```
-
-**Original research version** — requires local historical price CSVs:
+Obtain the historical price datasets listed in [data/source.txt](data/source.txt) and place the corresponding CSV files in the `data/` directory, using the filenames expected by the original code.
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Open [http://localhost:8501](http://localhost:8501) in your browser.
+Both dashboards can be accessed at [http://localhost:8501](http://localhost:8501) when launched locally.
 
-To run the analysis notebooks in Jupyter:
+#### Jupyter Notebooks
 
 ```bash
 python -m pip install notebook
 python -m notebook
 ```
+
+Notebooks 01–06 can be run without external historical datasets. Notebook 07 (`07_historical_backtesting.ipynb`) requires the historical price CSVs in the `data/` directory.
 
 ## Technologies
 
